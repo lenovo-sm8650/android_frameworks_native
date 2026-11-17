@@ -764,8 +764,7 @@ void OutputLayer::writeOutputDependentGeometryStateToHWC(HWC2::Layer* hwcLayer,
         (strncmp(getLayerFE().getDebugName(), UDFPS_BIOMETRIC_PROMPT_LAYER_NAME,
                  strlen(UDFPS_BIOMETRIC_PROMPT_LAYER_NAME)) == 0)) {
         z_udfps = getUdfpsZOrder(z, false);
-    } else if (strncmp(getLayerFE().getDebugName(), UDFPS_DIM_LAYER_NAME,
-                       strlen(UDFPS_DIM_LAYER_NAME)) == 0) {
+    } else if (strstr(getLayerFE().getDebugName(), UDFPS_DIM_LAYER_NAME) != nullptr) {
         z_udfps = getUdfpsDimZOrder(z);
     } else if (strstr(getLayerFE().getDebugName(), UDFPS_TOUCHED_LAYER_NAME) != nullptr) {
         z_udfps = getUdfpsZOrder(z, true);
@@ -833,7 +832,7 @@ void OutputLayer::writeLutToHWC(HWC2::Layer* hwcLayer,
             : getState().generatedLuts ? getState().generatedLuts
                                        : nullptr;
 
-    if (sourceLuts) {
+    if (sourceLuts && sourceLuts->isValid()) {
         auto& lutFileDescriptor = sourceLuts->getLutFileDescriptor();
         auto lutOffsets = sourceLuts->offsets;
         auto& lutProperties = sourceLuts->lutProperties;
